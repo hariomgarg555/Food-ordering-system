@@ -1,0 +1,227 @@
+[
+  {
+    "model": "fosapp.category",
+    "pk": 1,
+    "fields": {
+      "name": "Indian",
+      "description": "Traditional Indian dishes",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.category",
+    "pk": 2,
+    "fields": {
+      "name": "Thai",
+      "description": "Authentic Thai cuisine",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.category",
+    "pk": 3,
+    "fields": {
+      "name": "Italian",
+      "description": "Classic Italian meals",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 1,
+    "fields": {
+      "name": "Chole Bhature",
+      "foodtype": "Vegetarian",
+      "description": "Spicy chickpeas curry served with fluffy deep-fried bread.",
+      "price": "12.99",
+      "image": "foods/Chole_Bhature_from_Nagpur.jpg",
+      "is_available": true,
+      "category": 1,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 2,
+    "fields": {
+      "name": "Dal Makhani",
+      "foodtype": "Vegetarian",
+      "description": "Creamy black lentils slow-cooked with butter and spices.",
+      "price": "10.99",
+      "image": "foods/Dal-Makhani-Blog.jpg",
+      "is_available": true,
+      "category": 1,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 3,
+    "fields": {
+      "name": "Chicken Tikka",
+      "foodtype": "Non-Vegetarian",
+      "description": "Juicy chicken pieces marinated in yogurt and spices, grilled to perfection.",
+      "price": "15.99",
+      "image": "foods/chicken-tikka.jpg",
+      "is_available": true,
+      "category": 1,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 4,
+    "fields": {
+      "name": "Rajma Masala",
+      "foodtype": "Vegetarian",
+      "description": "Kidney beans curry with aromatic spices.",
+      "price": "11.50",
+      "image": "foods/rajma-recipe-rajma-masala.jpg",
+      "is_available": true,
+      "category": 1,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 5,
+    "fields": {
+      "name": "Water Spinach in Garlic Sauce",
+      "foodtype": "Vegetarian",
+      "description": "Stir-fried water spinach with savory garlic sauce.",
+      "price": "9.99",
+      "image": "foods/3-Water-spinach-in-Garlic-sauche-Bangkok-500x500.jpg",
+      "is_available": true,
+      "category": 2,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 6,
+    "fields": {
+      "name": "Chicken Pad Thai",
+      "foodtype": "Non-Vegetarian",
+      "description": "Stir-fried noodles with chicken, eggs, and peanuts in tangy sauce.",
+      "price": "14.50",
+      "image": "foods/chicken-pad-thai.jpg",
+      "is_available": true,
+      "category": 2,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 7,
+    "fields": {
+      "name": "Khai Palo (Pork Stew)",
+      "foodtype": "Non-Vegetarian",
+      "description": "Thai pork stew with eggs and aromatic spices.",
+      "price": "14.99",
+      "image": "foods/4-Khai-palo-pork-stew-and-egg-500x500.png",
+      "is_available": true,
+      "category": 2,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 8,
+    "fields": {
+      "name": "Caprese Salad",
+      "foodtype": "Vegetarian",
+      "description": "Fresh mozzarella, tomatoes, basil, and balsamic glaze.",
+      "price": "8.99",
+      "image": "foods/caprese-salad_625x350_51506417724.jpg",
+      "is_available": true,
+      "category": 3,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 9,
+    "fields": {
+      "name": "Chicken Parmesan",
+      "foodtype": "Non-Vegetarian",
+      "description": "Breaded chicken cutlet topped with marinara and melted cheese.",
+      "price": "17.99",
+      "image": "foods/chicken-parm.jpg",
+      "is_available": true,
+      "category": 3,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 10,
+    "fields": {
+      "name": "Fish Curry",
+      "foodtype": "Non-Vegetarian",
+      "description": "Fresh fish cooked in rich coconut and spice gravy.",
+      "price": "16.50",
+      "image": "foods/fish-curry.jpg",
+      "is_available": true,
+      "category": 1,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 11,
+    "fields": {
+      "name": "Prawns Masala",
+      "foodtype": "Non-Vegetarian",
+      "description": "Juicy prawns in spicy onion-tomato gravy.",
+      "price": "18.99",
+      "image": "foods/prawn-masala.jpg",
+      "is_available": true,
+      "category": 1,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 12,
+    "fields": {
+      "name": "Grilled Salmon",
+      "foodtype": "Non-Vegetarian",
+      "description": "Fresh grilled salmon with lemon herb seasoning.",
+      "price": "19.99",
+      "image": "foods/grilled-salmon.jpg",
+      "is_available": true,
+      "category": 3,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "fosapp.fooditem",
+    "pk": 13,
+    "fields": {
+      "name": "Panzanella",
+      "foodtype": "Vegetarian",
+      "description": "Tuscan bread salad with tomatoes, onions, and basil.",
+      "price": "9.50",
+      "image": "foods/panzenella_600x300_71506417795.jpg",
+      "is_available": true,
+      "category": 3,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  }
+]

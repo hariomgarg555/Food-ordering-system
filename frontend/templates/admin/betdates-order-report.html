@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<div class="page-heading">
+    <h1 class="page-title">{{user.first_name}} {{user.last_name}}</h1>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}"><i class="la la-home font-20"></i></a>
+                    </li>
+                    <li class="breadcrumb-item">Between Dates Order Report</li>
+                </ol>
+            </div>
+            <div class="page-content fade-in-up">
+                <div class="ibox">
+                    <div class="ibox-head">
+                        <div class="ibox-title">Between Dates Order Report</div>
+                    </div>
+                    <div class="ibox-body">
+                        {% if messages %}
+                {% for message in messages %}
+                 {% if message.tags == 'error' %}
+               <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              {{message}}
+             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+                 </button>
+                  </div>
+               {% endif %}
+                {% endfor %}
+               {% endif %}
+                   {% if messages %}
+                {% for message in messages %}
+                 {% if message.tags == 'success' %}
+               <div class="alert alert-warning alert-dismissible fade show" role="alert">
+              {{message}}
+             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+                 </button>
+                  </div>
+               {% endif %}
+                {% endfor %}
+               {% endif %}
+                <form method="get" action="">
+            {% csrf_token %}
+            <div class="form-group row">
+                <label class="col-sm-2 col-form-label" style="font-weight: bolder;">From Date</label>
+                <div class="col-sm-10">
+                    <input type="date" id="query" name="start_date" class="form-control" required="">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-2 col-form-label" style="font-weight: bolder;">To Date</label>
+                <div class="col-sm-10">
+                    <input type="date" id="query" name="end_date" class="form-control" required="">
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-10">
+                    <button type="submit" class="btn btn-dark">Submit</button>
+                </div>
+            </div>
+        </form>
+        {% if orders %}
+        <p style="font-size: 20px;color: blue;text-align: center;">Data Between: "{{ start_date }} to {{ end_date }}"</p>
+                        <table class="table table-striped table-bordered table-hover"  cellspacing="0" width="100%">
+                            <thead>
+                                 <tr>
+                                    <th>S.No</th>
+                                    <th>Order Number</th>
+                                    <th>Date of Order</th>
+                                    <th>Full Name</th>
+                                    <th>Mobile Number</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                  
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Order Number</th>
+                                    <th>Order On</th>
+                                    <th>Customer Name</th>
+                                    <th>Mobile Number</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                  
+                                </tr>
+                            </tfoot>
+                            <tbody>
+                                 {% for order in orders %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ order.order_number }}</td>
+                                      <td>{{ order.ordered_on|date:"d M Y H:i" }}</td>
+                                        <td>{{ order.user.first_name }} {{ order.user.last_name }}</td>
+                                          <td>{{ order.user.mobilenumber }}</td>
+                                    <td>{{ order.status }}</td>
+                                    <td><a href="{% url 'view_order_detail' order.id %}" class="btn btn-primary">View Details</a></td>
+                                  
+                                </tr>{% endfor %}
+                            </tbody>
+                        </table> {% endif %}
+                       
+                    </div>
+                </div>
+                
+            </div>{% endblock %}
+          

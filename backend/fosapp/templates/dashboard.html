@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+
+  <div class="row" style="padding-top: 20px;">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-primary color-white widget-stat">
+                            <div class="ibox-body">
+                            
+                                <div class="m-b-5">New Ordern ({{neworder}})</div><i class="ti-shopping-cart widget-stat-icon"></i>
+                                <div><a href="{% url 'new_order' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-info color-white widget-stat">
+                            <div class="ibox-body">
+                              
+                                <div class="m-b-5">Order Process ({{proorder}})</div><i class="ti-settings widget-stat-icon"></i>
+                                <div><a href="{% url 'processing_order' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-warning color-white widget-stat">
+                            <div class="ibox-body">
+                              
+                                <div class="m-b-5">Order Preparing ({{preorder}})</div><i class="fa fa-cutlery widget-stat-icon"></i>
+                                <div><a href="{% url 'preparing_order' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-secondary color-white widget-stat">
+                            <div class="ibox-body">
+                             
+                                <div class="m-b-5">Food is On The Way ({{otworder}})</div><i class="fa fa-truck widget-stat-icon"></i>
+                                <div><a href="{% url 'otw_order' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-success color-white widget-stat">
+                            <div class="ibox-body">
+                            
+                                <div class="m-b-5">Delivered Order ({{delorder}})</div><i class="fa fa-check widget-stat-icon"></i>
+                                <div><a href="{% url 'delivered_order' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-danger color-white widget-stat">
+                            <div class="ibox-body">
+                                <h2 class="m-b-5 font-strong"></h2>
+                                <div class="m-b-5">Cancelled Order ({{canorder}})</div><i class="fa fa-times widget-stat-icon"></i>
+                                <div><a href="{% url 'cancelled_order' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-warning color-white widget-stat">
+                            <div class="ibox-body">
+                                <div class="m-b-5">Total Order ({{allorder}})</div><i class="ti-archive widget-stat-icon"></i>
+                                <div><a href="{% url 'all_order' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-danger color-white widget-stat">
+                            <div class="ibox-body">
+                                
+                                <div class="m-b-5">Food Listed({{fi_count}})</div><i class="ti-files widget-stat-icon"></i>
+                                <div><a href="{% url 'manage_food_item' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+               
+                  <div class="row">
+                  
+                 
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-warning color-white widget-stat">
+                            <div class="ibox-body">
+                              
+                                <div class="m-b-5">Total Reg users ({{reguser_count}})</div><i class="ti-user widget-stat-icon"></i>
+                                <div><a href="{% url 'registered_users' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="ibox bg-danger color-white widget-stat">
+                            <div class="ibox-body">
+                                <h2 class="m-b-5 font-strong"></h2>
+                                <div class="m-b-5">Category Listed ({{cat_count}})</div><i class="ti-layout-grid2 widget-stat-icon"></i>
+                                <div><a href="{% url 'manage_category' %}" style="color: white;">View Details</a></div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+                                        
+                {% endblock %}

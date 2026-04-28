@@ -1,0 +1,43 @@
+{% extends 'base1.html' %}
+{% block content %}
+<!-- Single Page Header start -->
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Contact</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+     
+        <li class="breadcrumb-item active text-white">Contact Us</li>
+    </ol>
+</div>
+<!-- Single Page Header End -->
+
+<!-- Food Detail Start -->
+  <div class="container-fluid contact py-5">
+         <div class="container py-5">
+    <div class="row g-5 justify-content-center">
+        <div class="col-md-6 col-lg-4 text-center">
+            <div class="bg-light rounded p-4">
+                <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                <h5 class="mb-2">Our Office</h5>
+                <p class="mb-0">123 Foodie Street, Gourmet City, India</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 text-center">
+            <div class="bg-light rounded p-4">
+                <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                <h5 class="mb-2">Email Us</h5>
+                <p class="mb-0">support@foodorderingsystem.com</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 text-center">
+            <div class="bg-light rounded p-4">
+                <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                <h5 class="mb-2">Call Us</h5>
+                <p class="mb-0">+91 98765 43210</p>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+<!-- Food Detail End -->
+{% endblock %}

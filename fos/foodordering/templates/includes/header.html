@@ -1,0 +1,80 @@
+{% load static %}
+
+<header class="header">
+            <div class="page-brand">
+                <a class="link" href="">
+                    <span class="brand">Food Ordering
+                       
+                    </span>
+                    
+                </a>
+            </div>
+            <div class="flexbox flex-1">
+                <!-- START TOP-LEFT TOOLBAR-->
+                <ul class="nav navbar-toolbar">
+                    <li>
+                        <a class="nav-link sidebar-toggler js-sidebar-toggler"><i class="ti-menu"></i></a>
+                    </li>
+                  
+                </ul>
+                <!-- END TOP-LEFT TOOLBAR-->
+                <!-- START TOP-RIGHT TOOLBAR-->
+                <ul class="nav navbar-toolbar">
+                    <li class="dropdown dropdown-notification">
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown">
+                            <i class="fa fa-bell-o rel">
+                                {% if pending_count > 0 %}
+                                    <span class="notify-signal"></span>
+                                {% endif %}
+                            </i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-right dropdown-menu-media">
+                            <li class="dropdown-menu-header">
+                                <div>
+                                    <span><strong>{{ pending_count }} New</strong> Pending Requests</span>
+                                    <a class="pull-right" href="{% url 'new_order' %}">View all</a>
+                                </div>
+                            </li>
+                            <li class="list-group list-group-divider scroller" data-height="240px" data-color="#71808f">
+                                {% for order in pending_orders %}
+                                <a class="list-group-item" href="{% url 'view_order_detail' order.id %}">
+                                    <div class="media">
+                                        <div class="media-img">
+                                            <span class="badge badge-warning badge-big"><i class="fa fa-clock-o"></i></span>
+                                        </div>
+                                        <div class="media-body">
+                                            <div class="font-13">{{ order.user.first_name }} {{ order.user.last_name }} ({{ order.order_number }})</div>
+                                            <small class="text-muted">{{ order.ordered_on|timesince }} ago</small>
+                                        </div>
+                                    </div>
+                                </a>
+                                {% empty %}
+                                <div class="p-2 text-muted text-center">No pending requests</div>
+                                {% endfor %}
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="dropdown dropdown-user">
+                        <a class="nav-link dropdown-toggle link" data-toggle="dropdown">
+                            {% if user.profile_pic %}
+                            <img src="{{ user.profile_pic.url }}" class="img-radius" alt="User-Profile-Image" width="45px" />
+                        {% else %}
+                            <img src="{% static 'assets/img/admin-avatar.png' %}" class="img-radius" alt="Default-Profile-Image" width="45px" />
+                        {% endif %}
+                            <span></span>{{user.first_name}} {{user.last_name}}<i class="fa fa-angle-down m-l-5"></i></a>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <a class="dropdown-item" href="{% url 'profile' %}"><i class="fa fa-user"></i>Profile</a>
+                            <a class="dropdown-item" href="{% url 'change_password' %}"><i class="fa fa-cog"></i>Change Password</a>
+                           
+                            <li class="dropdown-divider"></li>
+                            <a class="dropdown-item" href="{% url 'logout' %}"><i class="fa fa-power-off"></i>Logout</a>
+                        </ul>
+                    </li>
+                </ul>
+                <!-- END TOP-RIGHT TOOLBAR-->
+            </div>
+        </header>
+
+
+
+       

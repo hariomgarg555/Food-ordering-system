@@ -1,0 +1,113 @@
+{% extends 'base1.html' %}
+{% block content %}
+<!-- Page Header -->
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Checkout</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+        <li class="breadcrumb-item active text-white">Checkout</li>
+    </ol>
+</div>
+
+<!-- Checkout Section -->
+<div class="container-fluid contact py-5">
+    <div class="container py-5">
+        <div class="p-5 bg-light rounded">
+            <div class="row g-4">
+                <div class="col-12 text-center">
+                    <h1 class="text-primary">Checkout Page</h1>
+                </div>
+
+                <!-- Cart Items -->
+                <div class="col-lg-7">
+                    {% if cart_items %}
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Food</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart_items %}
+                            <tr>
+                                <td>{{ item.food_item.name }}</td>
+                                <td>${{ item.food_item.price }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>${{ item.total_price }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <h5>Total: <strong>${{ total }}</strong></h5>
+                    {% else %}
+                    <p>Your cart is empty.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="col-lg-5">
+                    <h4>Billing & Delivery Info</h4>
+                 <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="billing_address" class="form-label">Billing Address</label>
+        <textarea name="billing_address" class="form-control" rows="2" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="delivery_address" class="form-label">Shipping Address</label>
+        <textarea name="delivery_address" class="form-control" rows="2" required></textarea>
+    </div>
+
+   
+
+    <div class="mb-3">
+        <label class="form-label">Payment Method</label>
+          <select name="payment_method" id="payment_method" class="form-control" required>
+        <option value="">-- Select Payment Method --</option>
+        <option value="COD">Cash on Delivery</option>
+        <option value="UPI">UPI</option>
+        <option value="NetBanking">Net Banking</option>
+        <option value="CreditCard">Credit Card</option>
+    </select>
+    </div>
+    <div class="mb-3" id="transaction_id_box" style="display: none;">
+    <label for="transaction_id" class="form-label">Transaction ID</label>
+    <input type="text" name="transaction_id" id="transaction_id" class="form-control" placeholder="Enter Transaction ID">
+</div>
+
+<div class="mb-3" id="amount_box" style="display: none;">
+    <label class="form-label">Total Amount</label>
+    <input type="text" class="form-control" value="${{ total }}" readonly>
+</div>
+
+    <button type="submit" class="btn btn-primary w-100">Place Order</button>
+</form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const paymentMethod = document.getElementById('payment_method');
+    const transactionBox = document.getElementById('transaction_id_box');
+    const amountBox = document.getElementById('amount_box');
+
+    paymentMethod.addEventListener('change', function () {
+        const selected = this.value;
+        if (selected && selected !== 'COD') {
+            transactionBox.style.display = 'block';
+            amountBox.style.display = 'block';
+        } else {
+            transactionBox.style.display = 'none';
+            amountBox.style.display = 'none';
+        }
+    });
+</script>
+
+{% endblock %}

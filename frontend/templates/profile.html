@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-heading">
+    <h1 class="page-title">{{user.first_name}} {{user.last_name}}</h1>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{% url 'dashboard' %}"><i class="la la-home font-20"></i></a>
+        </li>
+        <li class="breadcrumb-item">Profile</li>
+    </ol>
+</div>
+<div class="page-content fade-in-up">
+  
+<div class="ibox">
+                    <div class="ibox-head">
+                        <div class="ibox-title">View or Update Your Profile</div>
+                        <div class="ibox-tools">
+                            <a class="ibox-collapse"><i class="fa fa-minus"></i></a>
+                        </div>
+                    </div>
+                    <div class="ibox-body">
+                        {% if messages %}
+                        {% for message in messages %}
+                         {% if message.tags == 'error' %}
+                       <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                      {{message}}
+                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                     <span aria-hidden="true">&times;</span>
+                         </button>
+                          </div>
+                       {% endif %}
+                        {% endfor %}
+                       {% endif %}
+                           {% if messages %}
+                        {% for message in messages %}
+                         {% if message.tags == 'success' %}
+                       <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                      {{message}}<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                            </button>
+                             </div>
+                          {% endif %}
+                           {% endfor %}
+                          {% endif %}
+                        <form class="form-horizontal" method="POST" action="{% url 'profile_update' %}" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="form-group row">
+                                <label class="col-form-label col-md-2">Old Profile Pic</label>
+                                <div class="col-md-10">
+                                    {% if user.profile_pic %}
+                                    <img src="{{ user.profile_pic.url }}" height="100" width="100">
+                                    {% else %}
+                                    <img src="{% static 'img/avatar.jpg' %}" height="100" width="100" alt="Default Avatar">
+                                    {% endif %}
+                                </div>
+                                </div>
+                            <div class="form-group row">
+                                <label class="col-form-label col-md-2">Profile Pic</label>
+                                <div class="col-md-10">
+                                    <input type="file" class="form-control" name="profile_pic">
+                                </div>
+                                </div>
+                                <div class="form-group row">
+                                <label class="col-form-label col-md-2">First Name</label>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control" name="first_name" value="{{user.first_name}}">
+                                </div>
+                                </div>
+                                <div class="form-group row">
+                                <label class="col-form-label col-md-2">Last Name</label>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control" name="last_name" value="{{user.last_name}}">
+                                </div>
+                                </div>
+                                <div class="form-group row">
+                                <label class="col-form-label col-md-2">Email</label>
+                                <div class="col-md-10">
+                                    <input type="email" class="form-control" readonly="True" name="email" value="{{user.email}}">
+                                </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-form-label col-md-2">Mobile Number</label>
+                                    <div class="col-md-10">
+                                        <input type="text" class="form-control" name="mobilenumber" value="{{user.mobilenumber}}" maxlength="10" pattern="[0-9]+">
+                                    </div>
+                                    </div>
+                                <div class="form-group row">
+                                <label class="col-form-label col-md-2">Username</label>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control" readonly="True" name="username" value="{{user.username}}">
+                                </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-sm-10">
+                        </form>
+                    </div>
+                </div>
+                </div>
+                {% endblock %}

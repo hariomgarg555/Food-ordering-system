@@ -1,0 +1,42 @@
+{% extends 'base1.html' %}
+{% block content %}
+{% load static %}
+<!-- Single Page Header start -->
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">About</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+    
+        <li class="breadcrumb-item active text-white">About Us</li>
+    </ol>
+</div>
+<!-- Single Page Header End -->
+
+<!-- Food Detail Start -->
+  <div class="container-fluid contact py-5">
+            <div class="container py-5">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <img src="{% static 'img/about-food.jpg' %}" alt="About Us" class="img-fluid rounded">
+        </div>
+        <div class="col-lg-6">
+            <h2 class="mb-4">Welcome to Our Online Food Ordering System</h2>
+            <p class="mb-3">
+                Our platform is built to bring your favorite dishes right to your doorstep with just a few clicks. Whether you're craving traditional meals, fast food, or gourmet cuisine, our system makes ordering food simple, fast, and reliable.
+            </p>
+            <p class="mb-3">
+                We partner with a variety of local restaurants and chefs to provide a wide selection of dishes for every taste and occasion. From fresh ingredients to timely delivery, we ensure quality and customer satisfaction at every step.
+            </p>
+            <p class="mb-3">
+                Our mission is to provide a seamless online experience, allowing users to browse menus, customize orders, track deliveries, and manage their preferences — all in one place.
+            </p>
+            <a href="{% url 'menu' %}" class="btn btn-primary rounded-pill px-4 py-2">Browse Menu</a>
+        </div>
+    </div>
+</div>
+<!-- About Section End -->
+
+{% endblock %}
+        </div>
+<!-- Food Detail End -->
+

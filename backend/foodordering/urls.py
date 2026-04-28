@@ -1,0 +1,68 @@
+
+from django.contrib import admin
+from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
+from .import views, adminviews
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('base/', views.BASE, name='base'),
+    path('base1/', views.BASE1, name='base1'),
+    path('Login', views.LOGIN, name='login'),
+    path('', views.Index, name='index'),
+    path('Menu', views.Menu, name='menu'),
+    path('doLogin', views.doLogin, name='doLogin'),
+    path('doLogout', views.doLogout, name='logout'),
+    path('ResetPassword', views.reset_password, name='reset_password'),
+    path('Profile', views.PROFILE, name='profile'),
+    path('Profile/update', views.PROFILE_UPDATE, name='profile_update'),
+    path('Password', views.CHANGE_PASSWORD, name='change_password'),
+    path('Dashboard', views.Dashboard, name='dashboard'),
+    path('RegUsers/Registration', views.Registerusers, name='registration'),
+    path('add-to-cart/<int:item_id>/', views.add_to_cart, name='add_to_cart'),
+    path('cart/', views.cart_view, name='cart'),
+    path('update-cart/<int:item_id>/', views.update_cart, name='update_cart'),
+    path('remove-cart-item/<int:item_id>/', views.remove_cart_item, name='remove_cart_item'),
+    path('checkout/', views.checkout, name='checkout'),
+    path('order-success/<str:order_number>/', views.order_success, name='order_success'),
+    path('order-history/', views.order_history, name='order_history'),
+    path('order-detail/<int:order_id>/', views.order_detail, name='order_detail'),
+    path('cancel-order/<int:order_id>/', views.cancel_order, name='cancel_order'),
+    path('category/<int:category_id>/', views.category_foods, name='category_foods'),
+    path('item/<int:item_id>/', views.food_detail, name='food_detail'),
+    path('Aboutus', views.ABOUTUS, name='aboutus'),
+    path('Contactus', views.CONTACTUS, name='contactus'),
+    path('search/', views.search_results, name='search_results'),
+    path('foodtype/<str:foodtype>/', views.foodtype_view, name='food_by_type'),
+
+
+# Admin Panel
+    path('Admin/AddCategory', adminviews.Add_Category, name='add_category'),
+path('Admin/ManageCategory', adminviews.Manage_Category, name='manage_category'),
+path('Admin/DeleteCategory/<str:id>', adminviews.Delete_Category, name='delete_category'),
+path('Admin/UpdateCategory/<str:id>', adminviews.Update_Category, name='update_category'),
+path('Admin/UpdateCategoryDetails', adminviews.Update_Category_Details, name='update_category_details'),
+path('Admin/AddFoodItem', adminviews.Add_Food_Item, name='add_food_item'),
+path('Admin/ManageFoodItem', adminviews.Manage_Food_Item, name='manage_food_item'),
+path('Admin/DeleteFoodItem/<str:id>', adminviews.Delete_Food_Item, name='delete_food_item'),
+path('Admin/UpdateFoodItem/<str:id>', adminviews.Update_Food_Item, name='update_food_item'),
+path('Admin/UpdateFoodItemDetails', adminviews.Update_Food_Item_Details, name='update_food_item_details'),
+path('Admin/RegisteredUsers', adminviews.Registered_Users, name='registered_users'),
+ path('Admin/User_food_order/<int:user_id>/', 
+     adminviews.User_food_order, 
+     name='User_food_order'),
+path('Admin/DeleteRegisteredUsers/<str:id>', adminviews.DELETE_REGUSERS, name='delete_regusers'),
+path('Admin/NewOrder', adminviews.NEWORDER, name='new_order'),
+path('Admin/PROCESSINGORDER', adminviews.PROCESSINGORDER, name='processing_order'),
+path('Admin/PREPARINGORDER', adminviews.PREPARINGORDER, name='preparing_order'),
+path('Admin/OTWORDER', adminviews.OTWORDER, name='otw_order'),
+path('Admin/DELIVEREDORDER', adminviews.DELIVEREDORDER, name='delivered_order'),
+path('Admin/CANCELLEDORDER', adminviews.CANCELLEDORDER, name='cancelled_order'),
+path('Admin/ALLORDER', adminviews.ALLORDER, name='all_order'),
+path('Admin/order/<int:order_id>/', adminviews.view_order_detail, name='view_order_detail'),
+path('Admin/UpdateOrder/<str:id>', adminviews.update_order, name='update_order'),
+path('Admin/OrderReport', adminviews.Between_Date_Order_Report, name='order-report'),
+path('Admin/SaleReport', adminviews.sales_report, name='sales-report'),
+path('Admin/SearchOrder', adminviews.Search_Order, name='search_order'),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

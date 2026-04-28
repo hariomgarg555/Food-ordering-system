@@ -1,0 +1,42 @@
+<!-- Copyright Start -->
+<div class="container-fluid copyright bg-dark py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center text-md-start mb-3 mb-md-0">
+                <span class="text-light">
+                    <a href="#"><i class="fas fa-copyright text-light me-2"></i>
+                    Food Ordering System</a>, <small class="text-muted" id="live-time">
+                    
+                    </small>.
+                    <br>
+                    
+                </span>
+            </div>
+          
+        </div>
+    </div>
+</div>
+<!-- Copyright End -->
+<script>
+    function updateTime() {
+        const now = new Date();
+        const options = {
+            weekday: 'short',
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        };
+        const formattedTime = now.toLocaleString('en-US', options);
+        document.getElementById('live-time').textContent = formattedTime;
+    }
+
+    // Initial call
+    updateTime();
+
+    // Update every second
+    setInterval(updateTime, 1000);
+</script>

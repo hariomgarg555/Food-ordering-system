@@ -1,0 +1,101 @@
+{% load static %}
+
+<nav class="page-sidebar" id="sidebar">
+    <div id="sidebar-collapse">
+        <div class="admin-block d-flex">
+            <div>
+                {% if user.profile_pic %}
+                <img src="{{ user.profile_pic.url }}" class="img-radius" alt="User-Profile-Image" width="45px" />
+            {% else %}
+                <img src="{% static 'assets/img/admin-avatar.png' %}" class="img-radius" alt="Default-Profile-Image" width="45px" />
+            {% endif %}
+            </div>
+            <div class="admin-info">
+                <div class="font-strong">{{user.first_name}} {{user.last_name}}</div><small>Administrator</small></div>
+        </div>
+        <ul class="side-menu metismenu">
+            <li>
+                <a class="active" href="{% url 'dashboard' %}"><i class="sidebar-item-icon fa fa-th-large"></i>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+            </li>
+            <li class="heading">FEATURES</li>
+            <li>
+                <a href="javascript:;"><i class="sidebar-item-icon fa fa-bookmark"></i>
+                    <span class="nav-label">Category</span><i class="fa fa-angle-left arrow"></i></a>
+                <ul class="nav-2-level collapse">
+                    <li>
+                        <a href="{% url 'add_category' %}">Add</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'manage_category' %}">Manage</a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="javascript:;"><i class="sidebar-item-icon fa fa-edit"></i>
+                    <span class="nav-label">Food Items</span><i class="fa fa-angle-left arrow"></i></a>
+                <ul class="nav-2-level collapse">
+                    <li>
+                        <a href="{% url 'add_food_item' %}">Add</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'manage_food_item' %}">Manage</a>
+                    </li>
+                  
+                </ul>
+            </li>
+            <li>
+                <a href="{% url 'registered_users' %}"><i class="sidebar-item-icon fa fa-calendar"></i>
+                    <span class="nav-label">Register Users</span>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:;"><i class="sidebar-item-icon fa fa-bar-chart"></i>
+                    <span class="nav-label">Food Order</span><i class="fa fa-angle-left arrow"></i></a>
+                <ul class="nav-2-level collapse">
+                    <li>
+                        <a href="{% url 'new_order' %}">New Order</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'cancelled_order' %}">Cancelled Order</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'processing_order' %}">Processing Order</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'preparing_order' %}">Preparing Order</a>
+                    </li>
+                     <li>
+                        <a href="{% url 'otw_order' %}">Order On The Way</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'delivered_order' %}">Delivered Order</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'all_order' %}">All Order</a>
+                    </li>
+                </ul>
+            </li>
+          
+            <li>
+                <a href="javascript:;"><i class="sidebar-item-icon fa fa-map"></i>
+                    <span class="nav-label">Reports</span><i class="fa fa-angle-left arrow"></i></a>
+                <ul class="nav-2-level collapse">
+                    <li>
+                        <a href="{% url 'order-report' %}">Order Report</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'sales-report' %}">Sales Report</a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a href="{% url 'search_order' %}"><i class="sidebar-item-icon fa fa-smile-o"></i>
+                    <span class="nav-label">Search Order</span>
+                </a>
+            </li>
+         
+        </ul>
+    </div>
+</nav>
