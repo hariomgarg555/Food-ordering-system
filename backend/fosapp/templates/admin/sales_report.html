@@ -72,7 +72,7 @@
             <td>{{ data.order.order_number }}</td>
             <td>{{ data.order.user.username }}</td>
             <td>{{ data.total_quantity }}</td>
-            <td>${{ data.total_price }}</td>
+<td>₹{{ data.total_price }}</td>
             <td>{{ data.order.ordered_on }}</td>
         </tr>
         {% endfor %}
@@ -80,7 +80,7 @@
       
     </table>
     <p><strong>Total Quantity:</strong> {{ overall_quantity }}</p>
-<p><strong>Total Sales:</strong> ${{ overall_price }}</p>
+<p><strong>Total Sales:</strong> ₹{{ overall_price }}</p>
 {% endif %}
 
                        

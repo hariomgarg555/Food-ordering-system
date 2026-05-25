@@ -42,7 +42,7 @@
                     <td>{{ order.order_number }}</td>
                     <td>{{ order.ordered_on|date:"d M Y H:i" }}</td>
                     <td>{{ order.status }}</td>
-                    <td>${{ order.total_amount }}</td>
+<td>₹{{ order.total_amount }}</td>
                     <td>{{ order.modeofpayment }}</td>
                     <td>{{ order.transaction_id|default:"N/A" }}</td>
                     <td>

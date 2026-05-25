@@ -47,7 +47,8 @@ class Cart(models.Model):
     added_on = models.DateTimeField(auto_now_add=True)
 
     def total_price(self):
-        return self.quantity * self.food_item.price
+        return self.quantity * (self.food_item.price + 200)
+
 
     def __str__(self):
         return f"{self.food_item.name} in cart of {self.user.username}"
@@ -94,7 +95,8 @@ class OrderItem(models.Model):
     price = models.DecimalField(max_digits=8, decimal_places=2)  # price at the time of order
 
     def get_total(self):
-        return self.quantity * self.price
+        return self.quantity * (self.price + 200)
+
 
     def __str__(self):
         return f"{self.food_item.name} x {self.quantity} in Order {self.order.order_number}"

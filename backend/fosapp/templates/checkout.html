@@ -1,4 +1,5 @@
 {% extends 'base1.html' %}
+{% load static %}
 {% block content %}
 <!-- Page Header -->
 <div class="container-fluid page-header py-5">
@@ -12,7 +13,7 @@
 <!-- Checkout Section -->
 <div class="container-fluid contact py-5">
     <div class="container py-5">
-        <div class="p-5 bg-light rounded">
+        <div class="p-5 bg-light rounded" style="background: linear-gradient(135deg, rgba(255,247,230,0.95) 0%, rgba(238,247,255,0.95) 50%, rgba(243,243,255,0.95) 100%); background-size: cover;">
             <div class="row g-4">
                 <div class="col-12 text-center">
                     <h1 class="text-primary">Checkout Page</h1>
@@ -31,17 +32,33 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {% for item in cart_items %}
+{% for li in line_items %}
+{% with unit_price=li.unit_price %}
+
+
                             <tr>
-                                <td>{{ item.food_item.name }}</td>
-                                <td>${{ item.food_item.price }}</td>
-                                <td>{{ item.quantity }}</td>
-                                <td>${{ item.total_price }}</td>
+<td>{{ li.item.food_item.name }}</td>
+<td>₹{{ unit_price }}</td>
+<td>{{ li.item.quantity }}</td>
+<td>₹{{ li.line_total|floatformat:0 }}</td>
                             </tr>
+                            {% endwith %}
                             {% endfor %}
                         </tbody>
                     </table>
-                    <h5>Total: <strong>${{ total }}</strong></h5>
+<div class="mt-3">
+                        <label class="form-label" for="coupon_code">Discount coupon</label>
+                        <div class="input-group mb-2" style="max-width:420px; margin: 0 auto;">
+                            <input id="coupon_code" name="coupon_code" type="text" class="form-control" placeholder="Enter coupon (10,20,99)" />
+                            <button id="apply_coupon_btn" type="button" class="btn btn-outline-primary">Update</button>
+                        </div>
+                        <div class="text-center">
+                            <div class="alert alert-light py-2" id="coupon_message" style="display:none;"></div>
+                        </div>
+                    </div>
+
+<h5 class="mt-3">Total: <strong>₹<span id="final_total_text">{{ final_total|default:total }}</span></strong></h5>
+                    <input type="hidden" id="final_total_hidden" name="final_total" value="{{ final_total|default:total }}" />
                     {% else %}
                     <p>Your cart is empty.</p>
                     {% endif %}
@@ -64,6 +81,8 @@
 
    
 
+
+
     <div class="mb-3">
         <label class="form-label">Payment Method</label>
           <select name="payment_method" id="payment_method" class="form-control" required>
@@ -74,15 +93,39 @@
         <option value="CreditCard">Credit Card</option>
     </select>
     </div>
-    <div class="mb-3" id="transaction_id_box" style="display: none;">
+<div class="mb-3" id="transaction_id_box" style="display: none;">
     <label for="transaction_id" class="form-label">Transaction ID</label>
     <input type="text" name="transaction_id" id="transaction_id" class="form-control" placeholder="Enter Transaction ID">
 </div>
 
+<!-- UPI QR (shown only for UPI payment) -->
+<div class="mb-3" id="upi_qr_box" style="display: none; padding-top:0; margin-top:0;">
+    <label class="form-label" style="margin: 0 0 6px 0;">Scan & Pay (UPI)</label>
+
+
+
+    <!-- Left grey strip + QR -->
+    <div class="d-flex justify-content-center align-items-start" style="gap:0;">
+        <div style="background:#e6e6e6; width:16px; border-radius:6px 0 0 6px; height:240px;"></div>
+        <img
+            id="upi_qr_img"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data={{ upi_qr_url|urlencode }}"
+            alt="UPI QR Code"
+            style="max-width: 240px; width: 100%; height: 240px; object-fit: contain; border-radius: 0 6px 6px 0; display:block;" />
+    </div>
+
+
+    <small class="text-muted d-block text-center mt-2">After payment, enter the Transaction ID.</small>
+</div>
+
+
 <div class="mb-3" id="amount_box" style="display: none;">
     <label class="form-label">Total Amount</label>
-    <input type="text" class="form-control" value="${{ total }}" readonly>
+    <input type="text" class="form-control" id="final_total_amount_input" value="₹{{ final_total|default:total }}" readonly>
 </div>
+
+
+
 
     <button type="submit" class="btn btn-primary w-100">Place Order</button>
 </form>
@@ -94,20 +137,96 @@
     </div>
 </div>
 <script>
-    const paymentMethod = document.getElementById('payment_method');
+function getCsrfToken() {
+    const el = document.querySelector('[name=csrfmiddlewaretoken]');
+    return el ? el.value : '';
+}
+
+const paymentMethod = document.getElementById('payment_method');
+
+    // NOTE: Coupon request uses a dedicated endpoint (apply_coupon)
     const transactionBox = document.getElementById('transaction_id_box');
+
+    const upiQrBox = document.getElementById('upi_qr_box');
     const amountBox = document.getElementById('amount_box');
 
-    paymentMethod.addEventListener('change', function () {
-        const selected = this.value;
-        if (selected && selected !== 'COD') {
-            transactionBox.style.display = 'block';
-            amountBox.style.display = 'block';
-        } else {
-            transactionBox.style.display = 'none';
-            amountBox.style.display = 'none';
+    function syncPaymentUI() {
+        const selected = paymentMethod.value;
+        const isUPI = selected === 'UPI';
+        const isNonCOD = selected && selected !== 'COD';
+
+        transactionBox.style.display = isUPI ? 'block' : 'none';
+        upiQrBox.style.display = isUPI ? 'block' : 'none';
+
+        amountBox.style.display = isNonCOD ? 'block' : 'none';
+        const finalTotalBox = document.getElementById('final_total_box');
+        if (finalTotalBox) finalTotalBox.style.display = isNonCOD ? 'block' : 'none';
+    }
+
+
+    paymentMethod.addEventListener('change', syncPaymentUI);
+    document.addEventListener('DOMContentLoaded', syncPaymentUI);
+
+
+    async function applyCoupon() {
+        const btn = document.getElementById('apply_coupon_btn');
+        const codeInput = document.getElementById('coupon_code');
+        const messageBox = document.getElementById('coupon_message');
+
+        const code = (codeInput.value || '').trim();
+        if (!code) {
+            messageBox.style.display = 'block';
+            messageBox.className = 'alert alert-warning py-2';
+            messageBox.innerText = 'Enter a coupon code.';
+            return;
         }
-    });
+
+        btn.disabled = true;
+        btn.innerText = 'Updating...';
+        try {
+            const res = await fetch('/apply-coupon/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCsrfToken(),
+                },
+                body: new URLSearchParams({ 'coupon_code': code }),
+            });
+            const data = await res.json();
+
+
+            messageBox.style.display = 'block';
+            messageBox.className = 'alert alert-' + (data.status === 'success' ? 'success' : 'warning') + ' py-2';
+            messageBox.innerText = data.message || '';
+
+            if (data.status === 'success') {
+                const finalTotal = data.final_total;
+                document.getElementById('final_total_text').innerText = finalTotal;
+                document.getElementById('final_total_hidden').value = finalTotal;
+                const amountInput = document.getElementById('final_total_amount_input');
+                if (amountInput) amountInput.value = '₹' + finalTotal;
+
+                // UPI QR should reflect the discounted amount, so refresh the QR data URL.
+                // upi_qr_url is server-rendered; we only swap the amount part.
+                const upiImg = document.getElementById('upi_qr_img');
+                if (upiImg && upiImg.src) {
+                    const current = upiImg.src;
+                    // Replace &am=... in the QR payload URL.
+                    upiImg.src = current.replace(/(&am=)([^&]+)/, `$1${finalTotal}`);
+                }
+
+            }
+        } catch (e) {
+            messageBox.style.display = 'block';
+            messageBox.className = 'alert alert-warning py-2';
+            messageBox.innerText = 'Failed to apply coupon.';
+        } finally {
+            btn.disabled = false;
+            btn.innerText = 'Update';
+        }
+    }
+
+    document.getElementById('apply_coupon_btn').addEventListener('click', applyCoupon);
 </script>
 
 {% endblock %}

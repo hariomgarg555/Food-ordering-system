@@ -71,6 +71,10 @@
 <a href="{% url 'food_detail' i.id %}"><h4>{{ i.name }} ({{ i.foodtype }})</h4></a>
             <p>{{ i.description|slice:":100" }}</p>
 
+            <div class="mb-2">
+<span class="fw-bold">₹{{ i.price|add:200 }}</span>
+            </div>
+
             <form action="{% url 'add_to_cart' i.id %}" method="POST" class="d-flex justify-content-between align-items-center">
                 {% csrf_token %}
                 <div class="input-group me-2" style="width: 100px;">
@@ -80,6 +84,7 @@
                     <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
                 </button>
             </form>
+
         </div>
     </div>
 </div>

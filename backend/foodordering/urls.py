@@ -25,6 +25,7 @@ urlpatterns = [
     path('update-cart/<int:item_id>/', views.update_cart, name='update_cart'),
     path('remove-cart-item/<int:item_id>/', views.remove_cart_item, name='remove_cart_item'),
     path('checkout/', views.checkout, name='checkout'),
+    path('apply-coupon/', views.apply_coupon, name='apply_coupon'),
     path('order-success/<str:order_number>/', views.order_success, name='order_success'),
     path('order-history/', views.order_history, name='order_history'),
     path('order-detail/<int:order_id>/', views.order_detail, name='order_detail'),
@@ -35,9 +36,11 @@ urlpatterns = [
     path('Contactus', views.CONTACTUS, name='contactus'),
     path('search/', views.search_results, name='search_results'),
     path('foodtype/<str:foodtype>/', views.foodtype_view, name='food_by_type'),
+    path('team/', views.TEAM, name='team'),
 
 
 # Admin Panel
+
     path('Admin/AddCategory', adminviews.Add_Category, name='add_category'),
 path('Admin/ManageCategory', adminviews.Manage_Category, name='manage_category'),
 path('Admin/DeleteCategory/<str:id>', adminviews.Delete_Category, name='delete_category'),

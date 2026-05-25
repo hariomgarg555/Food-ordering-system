@@ -98,9 +98,9 @@ def remove_cart_item(request, item_id):
         return JsonResponse({'status': 'success', 'cart_count': cart_count})
     return redirect('cart')
 
-# Placeholder for other views (checkout, order, profile etc.)
-def checkout(request):
-    return render(request, 'checkout.html')
+# Checkout is implemented in this app's views.py
+# (the project previously had a placeholder checkout that could cause mismatched totals).
+
 
 # Add other views as needed: BASE, BASE1, LOGIN etc. based on urls.py
 def BASE(request):

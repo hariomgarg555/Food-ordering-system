@@ -1,0 +1,2 @@
+Pending manual removal of discount section. (Tool-based diff edits failed due to mismatched strings.)
+

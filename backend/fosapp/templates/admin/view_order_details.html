@@ -40,7 +40,7 @@
             {% endif %}
             <p><strong>Billing Address:</strong> {{ order.billing_address }}</p>
             <p><strong>Delivery Address:</strong> {{ order.delivery_address }}</p>
-            <p><strong>Total Amount:</strong> <span class="text-success font-weight-bold">${{ order.total_amount }}</span></p>
+<p><strong>Total Amount:</strong> <span class="text-success font-weight-bold">₹{{ order.total_amount }}</span></p>
         </div>
     </div>
 
@@ -64,8 +64,8 @@
                         <tr>
                             <td>{{ item.food_item.name }}</td>
                             <td>{{ item.quantity }}</td>
-                            <td>${{ item.price }}</td>
-                            <td>${{ item.get_total }}</td>
+<td>₹{{ item.price }}</td>
+<td>₹{{ item.get_total }}</td>
                             <td>
                                 {% if item.order.status %}
                                     <span class="badge badge-warning">{{ item.order.status }}</span>

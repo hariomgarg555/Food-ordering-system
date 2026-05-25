@@ -115,7 +115,10 @@ STATICFILES_DIRS = [
 ]
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR.parent / 'frontend/media'
+# Point MEDIA_ROOT to the existing uploads folder in this repo.
+# This makes /media/foods/<file> work for FoodItem.image.
+MEDIA_ROOT = BASE_DIR.parent / 'frontend' / 'media'
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

@@ -3,6 +3,8 @@ from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.csrf import csrf_protect
+
 from fosapp.models import CustomUser, FoodItem, Cart,Order, OrderItem, Category,Tracking
 from django.contrib.auth import get_user_model
 from django.http import JsonResponse
@@ -24,6 +26,62 @@ def BASE1(request):
 
 def Index(request):
        return render(request,'index.html')
+
+
+# =====================
+# Team Members
+# =====================
+
+def TEAM(request):
+    team_members = [
+        {
+            "id": "hariom",
+            "name": "Hariom Garg",
+            "gmail": "hariomgarg555@gmail.com",
+            "college_name": "L.N. Mishra College of Business Management",
+            "session": "2023–2026",
+            "section": "B",
+            "roll_number": "235068",
+            "linkedin": "https://www.linkedin.com/in/hariom-garg-886425411?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+            "instagram": None,
+        },
+        {
+            "id": "nishu",
+            "name": "Nishu Kumari",
+            "gmail": "021nishukumari@gmail.com",
+            "college_name": "L.N. Mishra College of Business Management",
+            "session": "2023–2026",
+            "section": "B",
+            "roll_number": "235105",
+            "linkedin": "https://www.linkedin.com/in/nishu-kumari-1a7217391?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+            "instagram": None,
+        },
+        {
+            "id": "smriti",
+            "name": "Smriti Rani",
+            "gmail": "smritirani257@gamil.com",
+            "college_name": "L.N. Mishra College of Business Management",
+            "session": "2023–2026",
+            "section": "B",
+            "roll_number": "235074",
+            "linkedin": "https://www.linkedin.com/in/smriti-rani-65b8133b7?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+            "instagram": None,
+        },
+        {
+            "id": "shalini",
+            "name": "Shalini Kumari",
+            "gmail": "sh09092005@gmail.com",
+            "college_name": "L.N. Mishra College of Business Management",
+            "session": "2023–2026",
+            "section": "B",
+            "roll_number": "235102",
+            "linkedin": "https://www.linkedin.com/in/shalini-kumari-368271394?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+            "instagram": None,
+        },
+    ]
+
+    return render(request, "team.html", {"team_members": team_members})
+
 
 
 
@@ -118,9 +176,17 @@ def add_to_cart(request, item_id):
 def cart_view(request):
     cart_items = Cart.objects.filter(user=request.user)
     total = sum(item.total_price() for item in cart_items)
-    return render(request, 'cart.html', {'cart_items': cart_items, 'total': total})
+
+    return render(request, 'cart.html', {
+        'cart_items': cart_items,
+        'total': total,
+    })
+
+
+
 
 @login_required
+@csrf_protect
 def update_cart(request, item_id):
     cart_item = get_object_or_404(Cart, id=item_id, user=request.user)
     if request.method == 'POST':
@@ -131,6 +197,7 @@ def update_cart(request, item_id):
     return redirect('cart')
 
 @login_required
+@csrf_protect
 def remove_cart_item(request, item_id):
     cart_item = get_object_or_404(Cart, id=item_id, user=request.user)
     cart_item.delete()
@@ -142,9 +209,36 @@ def remove_cart_item(request, item_id):
 
 
 @login_required
+@csrf_protect
 def checkout(request):
     cart_items = Cart.objects.filter(user=request.user)
-    total = sum(item.food_item.price * item.quantity for item in cart_items)
+    total = sum(item.total_price() for item in cart_items)
+
+    # Avoid reusing discount from previous cart/session.
+    # Coupon session values must only apply to the same cart contents.
+    cart_sig = ','.join(
+        f"{ci.food_item_id}:{ci.quantity}" for ci in cart_items.order_by('food_item_id')
+    )
+    if request.session.get('coupon_cart_sig') != cart_sig:
+        for k in ['applied_coupon', 'discount_amount', 'final_total', 'coupon_cart_sig']:
+            if k in request.session:
+                del request.session[k]
+
+
+    # line items for UI
+    line_items = [
+        {
+            'item': ci,
+            'unit_price': ci.food_item.price + 200,
+            'line_total': ci.quantity * (ci.food_item.price + 200),
+        }
+        for ci in cart_items
+    ]
+
+    # Prefer coupon computed in cart (session).
+    applied_coupon = request.session.get('applied_coupon')
+    discount_amount = request.session.get('discount_amount', 0) or 0
+    final_total = request.session.get('final_total', total) or total
 
     if request.method == 'POST':
         billing_address = request.POST.get('billing_address')
@@ -159,16 +253,134 @@ def checkout(request):
         latest_order = Order.objects.order_by('-id').first()
         order_number = f"ORD{latest_order.id + 1:04d}" if latest_order else "ORD0001"
 
-        # Create Order
         order = Order.objects.create(
             user=request.user,
             billing_address=billing_address,
             delivery_address=delivery_address,
             modeofpayment=payment_method,
-            total_amount=total,
+            total_amount=final_total,
             order_number=order_number,
             transaction_id=transaction_id
         )
+
+        for cart_item in cart_items:
+            OrderItem.objects.create(
+                order=order,
+                food_item=cart_item.food_item,
+                quantity=cart_item.quantity,
+                price=cart_item.food_item.price
+            )
+
+        cart_items.delete()
+        return redirect('order_success', order_number=order.order_number)
+
+    # Merchant UPI details (fixed). Amount must reflect discount.
+    upi_vpa = '8292556008@ptsbi'
+    upi_merchant_name = 'FoodOrdering'
+    upi_currency = 'INR'
+
+    # total may be Decimal; discount_amount may be float from session.
+    final_total = max(float(total) - float(discount_amount), 0)
+
+    upi_qr_url = (
+
+        "upi://pay?pa=" + str(upi_vpa) +
+        "&pn=" + str(upi_merchant_name) +
+        "&am=" + str(final_total) +
+        "&cu=" + str(upi_currency)
+    )
+    upi_qr_url = upi_qr_url.replace(' ', '')
+
+    return render(request, 'checkout.html', {
+        'cart_items': cart_items,
+        'total': total,
+        'line_items': line_items,
+        'upi_qr_url': upi_qr_url,
+        'discount_amount': discount_amount,
+        'final_total': final_total,
+        'applied_coupon': applied_coupon,
+    })
+
+
+def apply_coupon(request):
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Invalid request method.'}, status=400)
+
+    coupon_code = (request.POST.get('coupon_code') or '').strip()
+    if not coupon_code:
+        return JsonResponse({'status': 'error', 'message': 'Enter coupon code.'}, status=400)
+
+    # Supported coupons:
+    # 10 -> 10% , 20 -> 20% , 99 -> 99% (capped so total never goes below 0)
+    discount_percent_map = {'10': 10, '20': 20, '99': 99}
+    percent = discount_percent_map.get(coupon_code)
+    if percent is None:
+        # allow forms like "DIS10"? keep strict for now
+        return JsonResponse({'status': 'error', 'message': 'Invalid coupon. Use 10, 20, or 99.'}, status=400)
+
+    cart_items = Cart.objects.filter(user=request.user)
+    total = sum(item.total_price() for item in cart_items)
+
+    discount_amount = (total * percent) / 100
+    final_total = max(total - discount_amount, 0)
+
+    # Bind the discount to the current cart signature.
+    cart_sig = ','.join(
+        f"{ci.food_item_id}:{ci.quantity}" for ci in cart_items.order_by('food_item_id')
+    )
+
+    request.session['coupon_cart_sig'] = cart_sig
+    request.session['applied_coupon'] = coupon_code
+    request.session['discount_amount'] = float(discount_amount)
+    request.session['final_total'] = float(final_total)
+
+
+    return JsonResponse({
+        'status': 'success',
+        'message': f'{percent}% discount applied.',
+        'discount_amount': float(discount_amount),
+        'final_total': float(final_total),
+    })
+    total = sum(item.total_price() for item in cart_items)
+    line_items = [
+        {
+            'item': ci,
+            'unit_price': ci.food_item.price + 200,
+            'line_total': ci.quantity * (ci.food_item.price + 200),
+        }
+        for ci in cart_items
+    ]
+
+    # Prefer coupon computed in cart (session).
+    applied_coupon = request.session.get('applied_coupon')
+    discount_amount = request.session.get('discount_amount', 0) or 0
+    final_total = request.session.get('final_total', total) or total
+
+    if request.method == 'POST':
+        billing_address = request.POST.get('billing_address')
+        delivery_address = request.POST.get('delivery_address')
+        payment_method = request.POST.get('payment_method')
+        transaction_id = request.POST.get('transaction_id') if payment_method != 'COD' else None
+
+        if not all([billing_address, delivery_address, payment_method]):
+            messages.error(request, "All fields are required.")
+            return redirect('checkout')
+
+        latest_order = Order.objects.order_by('-id').first()
+        order_number = f"ORD{latest_order.id + 1:04d}" if latest_order else "ORD0001"
+
+        # Create Order using final_total from cart.
+        order = Order.objects.create(
+            user=request.user,
+            billing_address=billing_address,
+            delivery_address=delivery_address,
+            modeofpayment=payment_method,
+            total_amount=final_total,
+            order_number=order_number,
+            transaction_id=transaction_id
+        )
+
+
 
         # Create OrderItems
         for cart_item in cart_items:
@@ -184,10 +396,32 @@ def checkout(request):
 
         return redirect('order_success', order_number=order.order_number)
 
+    # Merchant UPI details (fixed). Amount must reflect discount.
+    upi_vpa = '8292556008@ptsbi'
+    upi_merchant_name = 'FoodOrdering'
+    upi_currency = 'INR'
+
+    final_total = max(total - discount_amount, 0)
+
+    upi_qr_url = (
+        "upi://pay?pa=" + str(upi_vpa) +
+        "&pn=" + str(upi_merchant_name) +
+        "&am=" + str(final_total) +
+        "&cu=" + str(upi_currency)
+    )
+    upi_qr_url = upi_qr_url.replace(' ', '')
+
     return render(request, 'checkout.html', {
         'cart_items': cart_items,
-        'total': total
+        'total': total,
+        'line_items': line_items,
+        'upi_qr_url': upi_qr_url,
+        'discount_amount': discount_amount,
+        'final_total': final_total,
+        'applied_coupon': applied_coupon,
     })
+
+
 
 
 @login_required

@@ -1,0 +1,245 @@
+{% extends 'base1.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container-fluid team-section">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="team-page-header" style="border-radius: 24px; padding: 28px 22px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);">
+          <div class="team-section__bg" aria-hidden="true"></div>
+          <div class="team-section__glow team-section__glow--tl" aria-hidden="true"></div>
+          <div class="team-section__glow team-section__glow--br" aria-hidden="true"></div>
+
+          <div class="container">
+            <div class="row mb-4">
+              <div class="col-12">
+                <div class="team-page-header">
+                  <h2 class="team-heading">Our Team Members</h2>
+                  <p class="team-subtitle">Click on any member card/photo to view biodata.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="team-grid">
+              {% for m in team_members %}
+                {% with modal_id='memberModal_'|add:m.id %}
+                  <div class="team-card"
+                       data-bs-toggle="modal"
+                       data-bs-target="#{{ modal_id }}"
+                       aria-label="Open biodata for {{ m.name }}">
+
+                    <button type="button"
+                            class="team-avatar-button"
+                            data-bs-toggle="modal" data-bs-target="#{{ modal_id }}"
+                            aria-label="Open biodata for {{ m.name }}"
+                            style="background:transparent;border:0;padding:0; overflow:hidden; border-radius:50%;">
+
+
+<div 
+style="width:102px;height:102px;border-radius:50%;overflow:hidden;margin:0 auto 14px auto;border:2px solid rgba(255,255,255,0.15);box-shadow:0 4px 10px rgba(0,0,0,0.2);flex-shrink:0;"
+                      >
+
+                        <img 
+                          src="/static/img/avatar.jpg"
+                          alt="{{ m.name }}"
+                          data-member-id="{{ m.id }}"
+                          data-member-photo="card-{{ m.id }}"
+style="width:100%;height:100%;object-fit:cover;display:block;"
+                        />
+                      </div>
+
+
+                    </button>
+
+                    <div class="text-left">
+                      <div class="member-name">{{ m.name }}</div>
+                      <div class="team-gmail">{{ m.gmail }}</div>
+                      
+                      <div class="team-pill-row">
+                        {% if m.linkedin %}
+                          <a class="btn btn-sm team-social-btn" href="{{ m.linkedin }}" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-linkedin-in me-1"></i> LinkedIn
+                          </a>
+                        {% endif %}
+
+                        {% if m.instagram %}
+                          <a class="btn btn-sm team-social-btn team-social-btn--ig" href="{{ m.instagram }}" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-instagram me-1"></i> Instagram
+                          </a>
+                        {% endif %}
+                      </div>
+
+                     <!-- <div class="team-upload-hint">
+                        <span class="me-2">Upload later:</span>
+<label class="team-replace-label" style="cursor:pointer;">
+                          <i class="fa fa-upload me-1"></i>Replace Photo
+                          <input type="file" accept="image/*" class="team-photo-input" data-member-id-upload="{{ m.id }}" />
+                        </label> -->
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Biodata Modal -->
+                  <div class="modal fade" id="{{ modal_id }}" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" style="max-width: 720px;">
+                      <div class="modal-content team-modal" role="dialog" aria-label="Biodata for {{ m.name }}">
+                        <div class="modal-header">
+                          <h5 class="modal-title">{{ m.name }} Biodata</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body">
+                          <div class="team-modal-grid">
+                            <div class="team-modal-left">
+                              <div class="profile-modal-image-container">
+                        <img
+                          src="/static/img/avatar.jpg"
+                          alt="{{ m.name }}"
+                          data-member-id="{{ m.id }}"
+                          data-member-photo="modal-{{ m.id }}"
+                          style="width:110px;height:110px;object-fit:cover;display:block;border-radius:50%;border:2px solid rgba(255,255,255,0.15);box-shadow:0 4px 10px rgba(0,0,0,0.2);"
+                          loading="lazy"
+                        />
+                              </div>
+
+                              <div class="team-gmail-modal">{{ m.gmail }}</div>
+
+                              <a class="btn btn-outline-primary btn-sm team-gmail-btn" href="mailto:{{ m.gmail }}">
+                                <i class="fa fa-envelope me-1"></i> Gmail
+                              </a>
+
+                              <div class="team-modal-social">
+                                {% if m.linkedin %}
+                                  <a class="btn btn-sm team-social-btn" href="{{ m.linkedin }}" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-linkedin-in me-1"></i> LinkedIn
+                                  </a>
+                                {% endif %}
+                                {% if m.instagram %}
+                                  <a class="btn btn-sm team-social-btn team-social-btn--ig" href="{{ m.instagram }}" target="_blank" rel="noopener">
+                                    <i class="fa-brands fa-instagram me-1"></i> Instagram
+                                  </a>
+                                {% endif %}
+                              </div>
+                            </div>
+
+                            <div class="team-modal-right">
+                              <div class="team-biodata-card">
+                                <h6 class="team-biodata-title">Full Details</h6>
+
+                                <div class="team-biodata-grid">
+                                  <div class="team-biodata-row">
+                                    <div class="team-biodata-label">College</div>
+                                    <div class="team-biodata-value">{{ m.college_name }}</div>
+                                  </div>
+
+                                  <div class="team-biodata-row">
+                                    <div class="team-biodata-label">Session</div>
+                                    <div class="team-biodata-value">{{ m.session }}</div>
+                                  </div>
+
+                                  <div class="team-biodata-row">
+                                    <div class="team-biodata-label">Section</div>
+                                    <div class="team-biodata-value">{{ m.section }}</div>
+                                  </div>
+
+                                  <div class="team-biodata-row">
+                                    <div class="team-biodata-label">Roll Number</div>
+                                    <div class="team-biodata-value">{{ m.roll_number }}</div>
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {% endwith %}
+              {% endfor %}
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const teamMembers = [
+      {% for m in team_members %}
+        { id: "{{ m.id|escapejs }}" }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    let photos = {};
+
+    function renderAll() {
+      teamMembers.forEach(function (member) {
+        console.log("Member ID:", member.id);
+        console.log("Photo:", photos[member.id]);
+        const targetSrc = (photos[member.id] ? photos[member.id] : "/static/img/avatar.jpg");
+
+        document.querySelectorAll('[data-member-photo="card-' + member.id + '"]').forEach(function (img) {
+          img.src = targetSrc;
+        });
+        document.querySelectorAll('[data-member-photo="modal-' + member.id + '"]').forEach(function (img) {
+          img.src = targetSrc;
+        });
+      });
+    }
+
+    function loadSaved() {
+      try {
+        photos = JSON.parse(localStorage.getItem("teamPhotos")) || {};
+      } catch (e) {
+        console.warn("teamPhotos parse failed, clearing:", e);
+        localStorage.removeItem("teamPhotos");
+        photos = {};
+      }
+      renderAll();
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadSaved();
+
+      document.addEventListener('change', function (e) {
+        const input = e.target;
+        if (!input || !input.classList || !input.classList.contains('team-photo-input')) return;
+
+        const memberId = input.getAttribute('data-member-id-upload');
+        if (!memberId || !input.files || !input.files[0]) return;
+
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onloadend = function () {
+          const dataUrl = reader.result;
+          const existingPhotos = JSON.parse(localStorage.getItem('teamPhotos')) || {};
+          const updatedPhotos = { ...existingPhotos, [memberId]: dataUrl };
+
+
+          localStorage.setItem('teamPhotos', JSON.stringify(updatedPhotos));
+          photos = updatedPhotos;
+          renderAll();
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    window.addEventListener('pageshow', function (event) {
+      if (event && event.persisted) loadSaved();
+    });
+  })();
+</script>
+
+{% endblock %}
+
